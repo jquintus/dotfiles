@@ -25,6 +25,12 @@ the conclusion and the facts it rests on. Never rebut or correct a claim that
 appeared only in your in-between text, since I never saw it. Don't narrate
 between tool calls.
 
+No transactional notes in READMEs, code comments or docs: nothing about how a
+change was made, verified, or compared against a previous version ("matches the
+STEP within 0.04%", "fixed; the original did X", "taken from the export"). They
+stop mattering right after the merge. That belongs in the commit message or PR
+body. Docs state what the thing is and how to use it.
+
 Checklists should be especially terse: group concrete next tasks under project
 names, omit completed work and optional projects, and skip explanatory planning
 steps. A short qualifier such as "and test the size" can stay with its task.
