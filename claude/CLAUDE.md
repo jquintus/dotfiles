@@ -53,6 +53,8 @@ judge what it means; the framing just delays the content.
 
 Write American English, always: `color`, `gray`, `initialize`, `behavior`, `canceled`. Never British spellings (`colour`, `grey`, `initialise`, `behaviour`). Applies to code, identifiers, comments, commit messages, docs, and chat.
 
+Never use these words or phrases, in chat or anything you write: "load bearing", "belt and suspenders", "smoking gun", "it's worth noting", "simply", "just", "obviously", "of course", "leverage", "utilize", "delve", "seamless", "robust", "at the end of the day", or the "not just X, but Y" construction.
+
 ## Dotfiles and machine setup
 - My dotfiles live at `~/dotfiles` (`github.com/jquintus/dotfiles`). **Whenever I mention dotfiles, my shell/editor/terminal config, Hammerspoon, keybindings, macOS `defaults`, or customizing my machine in any way, read `~/dotfiles/AGENTS.md` first.** It has the repo layout, the symlink-manifest workflow, the conventions that are easy to get wrong, and the commit rules. Don't re-derive any of that by exploring.
 - Short version so you know what you're looking for: config is symlink-based via `scripts/install-mac.sh` + `scripts/links.manifest`; system settings go in `scripts/macos-defaults.sh`; a new config file is not done until it has a manifest line.
@@ -88,7 +90,7 @@ Relay the conclusions — I never see the agent's report.
 
 ## GitHub Actions
 - When adding or editing any GitHub Action, use a current major that runs on **Node 24**, never Node 16/20 (they emit deprecation warnings the user actively dislikes). Before committing a new/changed `uses:`, verify the action.yml `runs.using` is `node24` (e.g. `gh api "repos/<owner>/<repo>/contents/action.yml?ref=<tag>"`). This includes helper actions like `actions/cache`, `actions/upload-artifact`, `actions/download-artifact`.
-- **Resolve the major from the repo, don't recall it.** Check `releases/latest` — pinning the newest major you happen to remember can still leave you on node20. Known-good as of 2026-08: `actions/checkout@v7`, `actions/setup-python@v7`, `hashicorp/setup-terraform@v4`, `terraform-linters/setup-tflint@v6`, `aws-actions/configure-aws-credentials@v6`, `aws-actions/amazon-ecr-login@v2`, `docker/login-action@v4`. Docker-based actions (e.g. `bridgecrewio/checkov-action`) have no Node runtime and are exempt.
+- **Resolve the major from the repo, don't recall it.** Check `releases/latest` — pinning the newest major you happen to remember can still leave you on node20. Docker-based actions (e.g. `bridgecrewio/checkov-action`) have no Node runtime and are exempt.
 - **Don't match the file's existing version.** A workflow whose other jobs are on an old major is a reason to upgrade those jobs, not to join them — and expect a Copilot review comment claiming the new job is "inconsistent". That comment is wrong; reply citing this rule rather than downgrading.
 - When a PR touches a workflow, confirm the fix landed rather than assuming: `gh run view <id> --log | grep -icE "deprecat|Node\.js 16|Node\.js 20"` should be 0. Actions in `workflow_dispatch`-only workflows are never exercised by PR checks — say so instead of implying they passed.
 
