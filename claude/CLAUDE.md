@@ -92,6 +92,11 @@ Relay the conclusions — I never see the agent's report.
 - **Don't match the file's existing version.** A workflow whose other jobs are on an old major is a reason to upgrade those jobs, not to join them — and expect a Copilot review comment claiming the new job is "inconsistent". That comment is wrong; reply citing this rule rather than downgrading.
 - When a PR touches a workflow, confirm the fix landed rather than assuming: `gh run view <id> --log | grep -icE "deprecat|Node\.js 16|Node\.js 20"` should be 0. Actions in `workflow_dispatch`-only workflows are never exercised by PR checks — say so instead of implying they passed.
 
+## Morning PR check
+- When a session ends the day with open PRs, schedule a 7:30 AM local check of each PR before going idle.
+- The check fixes red CI and merge conflicts with the base branch, and pushes the fixes. For a stack, it carries each fix up through every PR above it.
+- The check finishes pushing before 8:30 AM. After 8:30 AM it only reports what it found and never pushes.
+
 ## Review scope after merge
 - Before acting on a late review finding, verify that the affected state can occur in production or a supported workflow. A logically valid edge case is not enough reason to ship a fix.
 - Raise any proposed follow-up and its real-world impact well before the original PR merges. After merge, do not create or push a follow-up branch or PR for review feedback without my direction.
