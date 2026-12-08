@@ -97,6 +97,7 @@ Relay the conclusions — I never see the agent's report.
 - When a session ends the day with open PRs, schedule a 7:30 AM local check of each PR before going idle.
 - The check fixes anything that blocks a merge and that it can settle without me, such as red CI or merge conflicts with the base branch, and pushes the fixes. For a stack, it carries each fix up through every PR above it.
 - The check pushes nothing else. Merging in the base branch when it has no conflicts only restarts CI and makes me wait, because GitHub merges the base anyway.
+- When something blocks a fix (a missing credential, a broken tool, a failure it can't diagnose, a review comment it can't interpret), the check leaves that PR alone and reports the blocker in its summary, with the error and what it tried. It doesn't guess around it.
 
 ## Review scope after merge
 - Before acting on a late review finding, verify that the affected state can occur in production or a supported workflow. A logically valid edge case is not enough reason to ship a fix.
