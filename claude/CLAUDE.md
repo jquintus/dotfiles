@@ -93,9 +93,10 @@ Relay the conclusions — I never see the agent's report.
 - When a PR touches a workflow, confirm the fix landed rather than assuming: `gh run view <id> --log | grep -icE "deprecat|Node\.js 16|Node\.js 20"` should be 0. Actions in `workflow_dispatch`-only workflows are never exercised by PR checks — say so instead of implying they passed.
 
 ## Morning PR check
+- The goal is that every open PR is mergeable when I start my day.
 - When a session ends the day with open PRs, schedule a 7:30 AM local check of each PR before going idle.
-- The check fixes red CI and merge conflicts with the base branch, and pushes the fixes. For a stack, it carries each fix up through every PR above it.
-- The check finishes pushing before 8:30 AM. After 8:30 AM it only reports what it found and never pushes.
+- The check fixes anything that blocks a merge and that it can settle without me, such as red CI or merge conflicts with the base branch, and pushes the fixes. For a stack, it carries each fix up through every PR above it.
+- The check pushes nothing else. Merging in the base branch when it has no conflicts only restarts CI and makes me wait, because GitHub merges the base anyway.
 
 ## Review scope after merge
 - Before acting on a late review finding, verify that the affected state can occur in production or a supported workflow. A logically valid edge case is not enough reason to ship a fix.
