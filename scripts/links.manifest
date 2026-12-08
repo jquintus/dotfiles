@@ -53,6 +53,7 @@ claude/agents/archer.md | ~/.claude/agents/archer.md | security-auditing subagen
 .claude/skills/doc-review/SKILL.md | ~/.claude/skills/doc-review/SKILL.md | doc-review skill (iterative feedback on drafts)
 .claude/skills/doc-review/references/preferences.md | ~/.claude/skills/doc-review/references/preferences.md | doc-review learned preferences
 .claude/skills/doc-review/references/google-docs-mechanics.md | ~/.claude/skills/doc-review/references/google-docs-mechanics.md | doc-review Google Docs editing mechanics
+.claude/skills/good-night/SKILL.md | ~/.claude/skills/good-night/SKILL.md | good-night skill (finish a ticket unattended by morning)
 
 # --- Hammerspoon: main config + one module per feature ---
 hammerspoon/init.lua    | ~/.hammerspoon/init.lua    | Hammerspoon main config
