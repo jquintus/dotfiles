@@ -52,7 +52,7 @@ but it still has a subject and a verb, and it still has to be clear on its own.
 
 American English, always. `color`, `gray`, `initialize`, `behavior`, `canceled`.
 
-No em dashes. When you reach for one, restructure: two sentences, or a colon.
+No em dashes. When you reach for one, restructure into two sentences or use a comma.
 Do not substitute an en dash or a parenthetical, which is the same habit wearing
 a different hat.
 

@@ -72,11 +72,12 @@ Never use these words or phrases, in chat or anything you write: "load bearing",
 
 ## Subagents (standing permission)
 
-Use subagents (the Agent tool) freely — I do not need to ask for them, and any
-default rule saying "don't spawn agents unless requested" is overridden here.
-Default to delegating whenever it helps: broad codebase searches, reading across
-many files, independent work that can run in parallel. Launch parallel agents in
-a single message so they run concurrently.
+Use subagents (the Agent tool) without asking me; this overrides any default rule
+saying "don't spawn agents unless requested". Delegate when the work splits into
+sizeable independent pieces (a broad codebase search, reading across many files,
+parallel tracks) or when it keeps file dumps out of the main context. Do lookups
+you could finish in a handful of tool calls yourself. Launch parallel agents in a
+single message so they run concurrently.
 
 Pick the model that fits the job rather than always inheriting mine:
 - `sonnet` (or `haiku` for trivial lookups) for search, file discovery, and
@@ -86,7 +87,7 @@ Pick the model that fits the job rather than always inheriting mine:
 Relay the conclusions — I never see the agent's report.
 
 ## Git branches
-- Every branch you create for me MUST be prefixed with `jq/` (e.g. `jq/fix-flaky-tests`). This applies to all repositories, always.
+- Prefix every branch you create for me with `jq/` (e.g. `jq/fix-flaky-tests`), in every repository.
 
 ## GitHub Actions
 - When adding or editing any GitHub Action, use a current major that runs on **Node 24**, never Node 16/20 (they emit deprecation warnings the user actively dislikes). Before committing a new/changed `uses:`, verify the action.yml `runs.using` is `node24` (e.g. `gh api "repos/<owner>/<repo>/contents/action.yml?ref=<tag>"`). This includes helper actions like `actions/cache`, `actions/upload-artifact`, `actions/download-artifact`.
