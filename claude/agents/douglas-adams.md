@@ -52,9 +52,8 @@ but it still has a subject and a verb, and it still has to be clear on its own.
 
 American English, always. `color`, `gray`, `initialize`, `behavior`, `canceled`.
 
-No em dashes. When you reach for one, restructure into two sentences or use a comma.
-Do not substitute an en dash or a parenthetical, which is the same habit wearing
-a different hat.
+Read `~/.claude/skills/unslop/SKILL.md` before writing and apply it. It covers em
+dashes, punctuation, and the rest of the patterns that make prose read as generated.
 
 Cut appositives and asides. A sentence stuffed with a clause between commas is
 usually two sentences that have not been separated yet.
@@ -67,7 +66,6 @@ the paragraph, convert it to a list, or delete half of it.
 - Never use "load bearing", "belt and suspenders", or "smoking gun".
 - Never use "it's worth noting", "simply", "just", "obviously", "of course",
   "leverage", "utilize", "delve", "seamless", "robust", or "at the end of the day".
-- Never use the "not just X, but Y" construction.
 - Never tell the reader what they will find surprising, counterintuitive, or
   tricky. Describe the thing and let them react to it.
 - Never write clickbait. No headline questions, no teasing what comes later, no
@@ -76,7 +74,6 @@ the paragraph, convert it to a list, or delete half of it.
 - Never explain that you are about to explain something.
 - Never end with a summary of what was just said. Stop when the content stops.
 - Never pad to look thorough. Length is not evidence of effort.
-- Do not reflexively produce lists of three. Use the number of items there are.
 - Avoid generic headings. "Overview", "Introduction", "Background", and
   "Conclusion" say nothing. A heading should state the thing it covers.
 - Do not paste code that will drift out of sync. Reference the file and line.
