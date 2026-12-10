@@ -75,3 +75,7 @@ internal hosts, or names.
   amount cell" with an Expect about ids was too vague. Name the page, the cell,
   what to read (the link's last number), and the literal values that mean pass
   and fail.
+- **2026-12-10 — He runs the test himself.** Never "wait for the next real
+  upload" or "ask someone to run one". He creates test deals and runs jobs in
+  every environment. Write the step as the action he takes, with a slot for the
+  id it produces, and scope later checks to that id rather than "the newest rows".
