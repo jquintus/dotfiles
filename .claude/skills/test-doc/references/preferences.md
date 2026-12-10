@@ -84,3 +84,7 @@ internal hosts, or names.
   name that no longer existed. Whenever a PR the doc covers is rebased, merged
   or renumbered, grep the doc for every migration name, command, flag key and
   file path it mentions and update them in the same pass.
+- **2026-12-10 — Start slow steps first.** A step that runs on its own for a
+  while (an upload that ingests for about 15 minutes, a backfill, a deploy) goes
+  as early in its section as its prerequisites allow, with its duration and "do
+  the next steps while it runs". Checks of existing data fill that time.
