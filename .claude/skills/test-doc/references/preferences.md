@@ -57,3 +57,6 @@ internal hosts, or names.
   job a step runs carries a direct link to its logs, filtered to that command's
   log lines and environment. When the run's own id is not known until it starts,
   filter on the command's log messages instead.
+- **2026-12-10 — Use the standard success and failure lines.** When the code logs
+  a standard pair such as `end` and `error`, the Expect line names those, says
+  which means success, and never points at a custom "finished" message.
