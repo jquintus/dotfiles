@@ -79,3 +79,8 @@ internal hosts, or names.
   upload" or "ask someone to run one". He creates test deals and runs jobs in
   every environment. Write the step as the action he takes, with a slot for the
   id it produces, and scope later checks to that id rather than "the newest rows".
+- **2026-12-10 — Resync the doc when the code changes.** A migration renamed by
+  a merge (0015 to 0016) left the doc's `django_migrations` check pointing at a
+  name that no longer existed. Whenever a PR the doc covers is rebased, merged
+  or renumbered, grep the doc for every migration name, command, flag key and
+  file path it mentions and update them in the same pass.
