@@ -88,3 +88,6 @@ internal hosts, or names.
   while (an upload that ingests for about 15 minutes, a backfill, a deploy) goes
   as early in its section as its prerequisites allow, with its duration and "do
   the next steps while it runs". Checks of existing data fill that time.
+- **2026-12-10 — One checkbox per expected value.** When a step lists several
+  values to confirm, make the list a checklist so each value gets its own box.
+  Josh ticks them one at a time as he finds each on the page.
