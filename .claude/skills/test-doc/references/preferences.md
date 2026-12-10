@@ -91,3 +91,8 @@ internal hosts, or names.
 - **2026-12-10 — One checkbox per expected value.** When a step lists several
   values to confirm, make the list a checklist so each value gets its own box.
   Josh ticks them one at a time as he finds each on the page.
+- **2026-12-10 — Link dashboards, and plan new ones.** Where a step's effect shows
+  on a dashboard (disk freed by a dropped table, error rates after a deploy,
+  queue depth during a backfill), link the dashboard in that step with what to
+  look for. If no dashboard shows what the rollout needs to watch, say so when
+  writing the plan and propose a new one, built before the rollout starts.
