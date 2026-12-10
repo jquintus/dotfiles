@@ -60,3 +60,6 @@ internal hosts, or names.
 - **2026-12-10 — Use the standard success and failure lines.** When the code logs
   a standard pair such as `end` and `error`, the Expect line names those, says
   which means success, and never points at a custom "finished" message.
+- **2026-12-10 — No "the value you wrote down".** Every Expect line holds the
+  literal value. If a recording slot is still blank when its value is needed,
+  get the value or drop the check; never point a later step back at a blank.
