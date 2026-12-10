@@ -71,6 +71,8 @@ there, and names exactly what should appear.
 - Feature flags are read and changed on the flag admin page, never with SQL.
 - Other data checks use SQL filtered by an id he supplies, never a join on a
   title or name.
+- Every command that runs a job (a management command, a backfill, a task)
+  gets a direct link to its logs, filtered to that command and environment.
 - In a set of commands that differ in one value (a shard, an id), put that
   value last on the line, so he can press up and edit only the end.
 - Name every table and column in full (`app_model` table names, real column

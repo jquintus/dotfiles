@@ -53,3 +53,7 @@ internal hosts, or names.
   `--shard-count 4 --shard 0`, not `--shard 0 --shard-count 4`. He pastes the
   first command, then presses up and edits only the last characters for the
   next run.
+- **2026-12-10 — Every command gets a logs link.** Each management command or
+  job a step runs carries a direct link to its logs, filtered to that command's
+  log lines and environment. When the run's own id is not known until it starts,
+  filter on the command's log messages instead.
