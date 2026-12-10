@@ -1,0 +1,50 @@
+# Josh's test-doc preferences
+
+Append a dated entry under "Learned in use" every time he corrects how a test
+doc was written. Keep entries general: this repo is public. No project details,
+internal hosts, or names.
+
+## Learned in use
+
+- **2026-12-10 — Plan matrix first.** The doc's first content is a high-level
+  checklist of the plan; with several environments, a matrix of steps by
+  environment with the state each step leaves behind.
+- **2026-12-10 — Inputs up front.** Ask for every id, uuid and baseline at once
+  so he gathers them in one sitting and pastes them (often as screenshots); then
+  fill every link and value in the doc in one pass. Placeholders filled one at a
+  time over a session wasted his time.
+- **2026-12-10 — No comparison without a recorded baseline.** "Expect: the same
+  amounts as before the release", with no earlier step choosing the subject and
+  recording its values, was called out as impossible to do.
+- **2026-12-10 — One step can hold two clicks.** "Open the flag" and "set its
+  value and save" are one step. Picking a subject and recording its values are
+  one step.
+- **2026-12-10 — Not every step needs Expect.** "Cut a release" and "Set the
+  flag" stand alone.
+- **2026-12-10 — Flags through their UI.** Flags have a purpose-built admin page;
+  SQL against the flag table is the wrong tool even where SQL is otherwise
+  preferred.
+- **2026-12-10 — No undefined thresholds.** "Expect: a small number" got "There's
+  no definition of small." Give the number and where it comes from.
+- **2026-12-10 — Queries take an id.** Ask for the id; never join on a title.
+- **2026-12-10 — One command per run.** Several shards or runs are written as one
+  full command each, with the `cd` once, never a loop or `&`.
+- **2026-12-10 — Queries must fit the timeout.** A check query that times out on
+  a large table is a broken step; test it first and split it if needed.
+- **2026-12-10 — Expect what the change can break.** "Expect: the page's tabs
+  appear" was called dumb: the tabs are static and render whatever the change
+  does. An expectation must check something that
+  would differ if the change were wrong, such as specific values read through
+  the changed path.
+- **2026-12-10 — Record from his screenshots.** When he pastes screenshots of a
+  page, turn every value relevant to the change into named Expect lines on each
+  later step that revisits that page, with the page link carrying the same
+  view (case, filters) as the screenshot.
+- **2026-12-10 — Name the table, not a phrase.** "The total number of PROD
+  records" was unclear. A number that comes from the database names its table.
+- **2026-12-10 — He knows SQL; he does not know my names.** Give the full table
+  and column names (`app_model`), never a shorthand ("the PROD
+  records", "the fact table"), and never spell out trivial SQL like `SELECT
+  count(*)` for him. Ambiguous names are what make each step slow: he spent an
+  hour on steps that should have taken five minutes. This level of precision is
+  the bar for every line of the doc.
