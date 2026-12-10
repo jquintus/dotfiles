@@ -63,3 +63,7 @@ internal hosts, or names.
 - **2026-12-10 — No "the value you wrote down".** Every Expect line holds the
   literal value. If a recording slot is still blank when its value is needed,
   get the value or drop the check; never point a later step back at a blank.
+- **2026-12-10 — A comparison must be able to fail.** "Below the lowest fact id
+  in the table" was useless because the lowest id is 1. Before writing a bound,
+  check that the right and wrong outcomes fall on opposite sides of it, and
+  scope the query to the subject under test.
