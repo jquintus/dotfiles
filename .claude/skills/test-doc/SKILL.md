@@ -26,6 +26,10 @@ order, stripped to one line per step.
   glance.
 - Each row's step name is the same name the step's section uses below.
 
+Before writing, raise every wait or soak ("leave it a day") with him: its
+length, why, and whether to keep it. A kept wait goes in the plan matrix with
+its duration, never only in the middle of the steps.
+
 ## 2. Inputs, before any step
 
 Before writing steps, list every value only Josh can get: test deal ids and

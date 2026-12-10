@@ -67,3 +67,11 @@ internal hosts, or names.
   in the table" was useless because the lowest id is 1. Before writing a bound,
   check that the right and wrong outcomes fall on opposite sides of it, and
   scope the query to the subject under test.
+- **2026-12-10 — Agree on waits before writing.** "Leave PROD on the new path
+  for a day" sat in the middle of the doc as a 24-hour-plus optional step. Any
+  wait or soak is raised with him before the doc is written, with its length and
+  why. If he keeps it, it goes in the plan matrix at the top with the duration.
+- **2026-12-10 — UI steps name the exact element and the exact sign.** "Hover an
+  amount cell" with an Expect about ids was too vague. Name the page, the cell,
+  what to read (the link's last number), and the literal values that mean pass
+  and fail.
