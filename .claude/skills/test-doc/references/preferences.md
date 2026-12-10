@@ -48,3 +48,8 @@ internal hosts, or names.
   count(*)` for him. Ambiguous names are what make each step slow: he spent an
   hour on steps that should have taken five minutes. This level of precision is
   the bar for every line of the doc.
+- **2026-12-10 — The varying argument goes last.** When several commands differ
+  in one value (a shard number, an id), put that value at the end of the line:
+  `--shard-count 4 --shard 0`, not `--shard 0 --shard-count 4`. He pastes the
+  first command, then presses up and edits only the last characters for the
+  next run.
