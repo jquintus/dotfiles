@@ -79,6 +79,11 @@
 - `.mode line` one field per line, for rows too wide to read. This is duckdb's `\x`; `.mode duckbox` goes back.
 - `<leader>n` close the file browser to give duckdb the width back. It refuses to render a table under 80 columns, so a narrower pane wraps every row.
 
+## AWS
+
+- `aws-login` pick an AWS profile from a list, switch to it, and sign in if needed. Also under `run`.
+- `aws-login <profile>` switch to a named profile without the picker.
+
 ## Git
 
 - `lazygit` use it.

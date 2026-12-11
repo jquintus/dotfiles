@@ -158,6 +158,8 @@ _run_cmds=(
 
   backup-db       'AWS_PROFILE=dirtlabs INCLUDE_VDR_DATA=0 INCLUDE_EXTRACTION_DATA=0 make db-backup-pull'
 
+  aws-login       'aws-login'
+
 )
 
 run() {
@@ -187,6 +189,54 @@ run() {
 # Tab-complete the command names (no-op if completion isn't loaded yet).
 _run() { compadd -- ${(ok)_run_cmds} }
 (( $+functions[compdef] )) && compdef _run run
+
+
+########################################
+# aws-login — pick an AWS profile, export it, and sign in if needed
+########################################
+# Usage:
+#   aws-login          # fzf-pick a profile from ~/.aws/config
+#   aws-login admin    # use the named profile directly
+#
+# Sets AWS_PROFILE in the current shell, runs `aws sso login` only when the
+# profile has no valid credentials, then prints who you are.
+########################################
+aws-login() {
+  emulate -L zsh
+  local profile="$1" line
+  if [[ -z "$profile" ]]; then
+    # One row per profile: name, role, account (read from role_arn when the
+    # profile assumes a role instead of using SSO directly).
+    line=$(awk '
+      function flush() { if (name != "") printf "%-14s %-32s %s\n", name, role, acct }
+      /^\[/ {
+        flush(); role = ""; acct = ""; name = ""
+        if ($0 ~ /^\[default\]/) name = "default"
+        else if ($0 ~ /^\[profile /) { name = $0; sub(/^\[profile /, "", name); sub(/\].*/, "", name) }
+        next
+      }
+      /^sso_role_name/ { role = $3 }
+      /^sso_account_id/ { acct = $3 }
+      /^role_arn/ { split($3, a, ":"); acct = a[5]; role = a[6]; sub(/^role\//, "", role) }
+      END { flush() }
+    ' ~/.aws/config | fzf --prompt='aws profile> ' --height=40% --reverse \
+        --header="current: ${AWS_PROFILE:-none}") || return
+    profile="${line%% *}"
+  fi
+  if ! aws configure list-profiles | grep -qx -- "$profile"; then
+    print -r -- "aws-login: unknown profile '$profile'" >&2
+    return 1
+  fi
+  export AWS_PROFILE="$profile"
+  print -r -- "+ export AWS_PROFILE=$profile"
+  if ! aws sts get-caller-identity >/dev/null 2>&1; then
+    print -r -- "+ aws sso login"
+    aws sso login || return
+  fi
+  aws sts get-caller-identity --query Arn --output text
+}
+_aws-login() { compadd -- ${(f)"$(aws configure list-profiles 2>/dev/null)"} }
+(( $+functions[compdef] )) && compdef _aws-login aws-login
 
 
 ########################################
