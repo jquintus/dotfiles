@@ -103,7 +103,6 @@ zstyle ':completion:*' menu select
 zmodload zsh/complist
 bindkey -M menuselect '/' accept-and-infer-next-history
 [ -f /Users/jq/.claude/hooks/peon-ping/completions.bash ] && source /Users/jq/.claude/hooks/peon-ping/completions.bash
-export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 ########################################
 # History: bigger, deduped, saved immediately, timestamped.

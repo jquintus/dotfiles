@@ -77,8 +77,6 @@ brew "lazydocker"
 brew "lazygit"
 # LLVM's OpenMP runtime library
 brew "libomp"
-# Postgres C API library
-brew "libpq"
 # GNOME XML library
 brew "libxml2"
 # GUI for vim, made for macOS
@@ -106,9 +104,7 @@ brew "pipx"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # Object-relational database system
-brew "postgresql@14"
-# Object-relational database system
-brew "postgresql@17"
+brew "postgresql@18"
 # Prettier daemon
 brew "prettierd"
 # Easily download, build, install, upgrade, and uninstall Python packages
