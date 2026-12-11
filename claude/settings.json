@@ -224,6 +224,7 @@
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
+  "editorMode": "vim",
   "switchModelsOnFlag": true,
   "todoFeatureEnabled": true,
   "agentPushNotifEnabled": true,
