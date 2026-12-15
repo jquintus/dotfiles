@@ -9,7 +9,13 @@ input=$(cat)
 branch=$(git -C "$(printf '%s' "$input" | jq -r '.workspace.current_dir // "."')" \
   branch --show-current 2>/dev/null)
 
-printf '%s' "$input" | BRANCH="$branch" jq -r '
+# The payload has no field for the auto-compact window, so read it from settings.
+model=$(printf '%s' "$input" | jq -r '.model.id // "" | sub("\\[1m\\]$"; "")')
+compact_window=$(jq -r --arg model "$model" \
+  '.modelSettings[$model].autoCompactWindow // .autoCompactWindow // empty' \
+  "$HOME/.claude/settings.json" 2>/dev/null)
+
+printf '%s' "$input" | BRANCH="$branch" COMPACT_WINDOW="$compact_window" jq -r '
   def paint($code): "[" + $code + "m" + . + "[0m";
   def dim:   paint("2");
   def gray:  paint("90");
@@ -55,10 +61,9 @@ printf '%s' "$input" | BRANCH="$branch" jq -r '
     # context window
     (.context_window
       | select(. != null)
-      | gauge("ctx";
-              (.used_percentage // 0);
-              " " + (.total_input_tokens + .total_output_tokens | human)
-                + "/" + (.context_window_size | human))),
+      | (.total_input_tokens // 0) as $used
+      | ([(env.COMPACT_WINDOW | tonumber? // empty), .context_window_size] | min) as $limit
+      | gauge("ctx"; $used * 100 / $limit; " " + ($used | human) + "/" + ($limit | human))),
 
     # rate limits
     (.rate_limits.five_hour | select(. != null) | gauge("5h"; .used_percentage; "")),

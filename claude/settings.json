@@ -216,6 +216,7 @@
     }
   },
   "viewMode": "focus",
+  "autoCompactWindow": 800000,
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "high"
