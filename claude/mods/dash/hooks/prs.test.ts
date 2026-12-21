@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import type { SessionPr } from '../types'
-import { describe, sessionPrsOf, shortTitle, stackOrder } from './prs'
+import { describe, prLabel, sessionPrsOf, shortTitle, stackOrder } from './prs'
 
 const pr = (over: Partial<SessionPr>): SessionPr => ({
   key: 'k', repo: 'backend', number: 1, title: 't', url: 'u', state: 'OPEN', isDraft: true,
@@ -54,4 +54,9 @@ test('a session owns the whole stack its linked PR sits in', () => {
   expect(sessionPrsOf([middle], everyMine, ['ENG-593']).map(p => p.number)).toEqual([1493, 1498, 1502])
   expect(sessionPrsOf([], everyMine, ['ENG-596']).map(p => p.number)).toEqual([1502, 1493, 1498])
   expect(sessionPrsOf([], everyMine, [])).toEqual([])
+})
+
+test('a long repo name shrinks its longest word until the label fits', () => {
+  expect(prLabel('data-pipeline-service', 11, 20)).toBe('data-pip-service#11')
+  expect(prLabel('org/backend', 2128, 20)).toBe('backend#2128')
 })

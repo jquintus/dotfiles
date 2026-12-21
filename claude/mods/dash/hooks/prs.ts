@@ -33,6 +33,19 @@ export function shortTitle(title: string): string {
     .replace(/^\w+(\([^)]*\))?!?:\s*/, '')
 }
 
+// "data-pipeline-service", 11, 20 -> "data-pip-service#11": the longest word of
+// the repo name shrinks to three letters until the label fits the width.
+export function prLabel(repo: string, number: number, width: number): string {
+  const words = (repo.split('/').pop() ?? repo).split('-')
+  const label = () => `${words.join('-')}#${number}`
+  while (label().length > width) {
+    const longest = words.reduce((best, word, i) => (word.length > words[best].length ? i : best), 0)
+    if (words[longest].length <= 3) break
+    words[longest] = words[longest].slice(0, 3)
+  }
+  return label()
+}
+
 // A PR belongs to this session when the session linked it, when its title
 // carries one of this session's tickets (ABC-123 …), or when it sits in the same
 // stack as one of those: a stack built with `gh stack` links only the top PR.

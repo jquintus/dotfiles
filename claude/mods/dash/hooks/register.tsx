@@ -3,7 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { ChecklistItem, PrItem, Question, Reply, SessionPr, Task, Ticket } from '../types'
 import { STAGE_LABEL, idlePhase, isSubagentTest, pillOf, signalOf, stageFromText, type Stage } from './phase'
-import { describe, sessionPrsOf, shortTitle, stackOrder } from './prs'
+import { describe, prLabel, sessionPrsOf, shortTitle, stackOrder } from './prs'
 import { ago } from './tasks'
 import { catchupPrompt, parseIssue, parseIssues, ticketFromBranch } from './ticket'
 
@@ -601,6 +601,9 @@ export const register: Register = on => {
 
     // Fixed column widths keep every row aligned.
     const W = { link: 25, status: 19, next: 22 }
+    // The button adds "[ " and " ]", and a stack position follows it after a space.
+    const link = (p: { repo: string; number: number }, position = '') =>
+      prLabel(p.repo, p.number, W.link - 4 - (position ? position.length + 1 : 0))
     const head = (cols: string[]) => (
       <Box>
         <Box width={2} flexShrink={0} />
@@ -659,7 +662,7 @@ export const register: Register = on => {
         )}
         {stackOrder(sessionPrs).map(({ pr: p, position }) => {
           const d = describe(p)
-          return row(p.key, `${p.repo}#${p.number}`, p.url, d.status, d.tone, d.next, shortTitle(p.title), position)
+          return row(p.key, link(p, position), p.url, d.status, d.tone, d.next, shortTitle(p.title), position)
         })}
         {steps.length > 0 && <Text> </Text>}
         {steps.length > 0 && <Text bold>Checklist</Text>}
@@ -744,7 +747,7 @@ export const register: Register = on => {
         ))}
         {todoHere.flatMap(([verb, list]) =>
           list.map(p =>
-            row(`${verb}-${p.key}`, `${p.repo.split('/').pop()}#${p.number}`, p.url, '', null,
+            row(`${verb}-${p.key}`, link(p), p.url, '', null,
               verb === 'Apply (Atlantis)' ? 'Apply' : verb, shortTitle(p.title)),
           ),
         )}
@@ -760,7 +763,7 @@ export const register: Register = on => {
             {othersOpen &&
               stackOrder(others).map(({ pr: p, position }) => {
                 const d = describe(p)
-                return row(`other-${p.key}`, `${p.repo}#${p.number}`, p.url, d.status, d.tone, d.next, shortTitle(p.title), position)
+                return row(`other-${p.key}`, link(p, position), p.url, d.status, d.tone, d.next, shortTitle(p.title), position)
               })}
           </Box>
         )}
@@ -800,7 +803,7 @@ export const register: Register = on => {
             {laterOpen && head(['PR', 'Author', 'Do', 'Title'])}
             {laterOpen &&
               later.map(p =>
-                row(`later-${p.key}`, `${p.repo.split('/').pop()}#${p.number}`, p.url, p.author ?? '', null, 'Review', shortTitle(p.title)),
+                row(`later-${p.key}`, link(p), p.url, p.author ?? '', null, 'Review', shortTitle(p.title)),
               )}
           </Box>
         )}
