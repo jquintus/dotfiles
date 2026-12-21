@@ -73,7 +73,6 @@
 
 - `c` open Claude here, continuing this directory's last session if there is one.
 - `c new` open Claude here on a brand new session, ignoring the last one.
-- `/reading-list` which files in a pull request to mark as viewed, skim and read closely.
 
 ## Chrome profiles
 
