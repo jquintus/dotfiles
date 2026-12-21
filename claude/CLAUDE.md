@@ -99,6 +99,10 @@ Relay the conclusions — I never see the agent's report.
 - Before acting on a late review finding, verify that the affected state can occur in production or a supported workflow. A logically valid edge case is not enough reason to ship a fix.
 - Raise any proposed follow-up and its real-world impact well before the original PR merges. After merge, do not create or push a follow-up branch or PR for review feedback without my direction.
 
+## Never make me wait for CI to read code
+- When I'm waiting to read a change, tell me the moment it is pushed. Never hold that news until CI finishes.
+- Report CI as a status line beside it: running, green, or red with what failed. If CI later goes red, tell me then.
+
 ## Copilot PR review loop
 - After addressing Copilot's review feedback on a PR: FIRST explicitly respond to the feedback (reply to each thread, or state the resolution), THEN re-request Copilot's review on that PR so the next round triggers automatically without me asking. Order matters: respond first, re-request second, never re-request before responding.
 - Re-request via `gh` (e.g. `gh api --method POST repos/{owner}/{repo}/pulls/{n}/requested_reviewers -f "reviewers[]=copilot-pull-request-reviewer[bot]"`); if that call doesn't work for the Copilot bot, say so and tell me to click "Re-request review".
