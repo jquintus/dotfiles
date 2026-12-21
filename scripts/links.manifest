@@ -57,6 +57,7 @@ claude/agents/archer.md | ~/.claude/agents/archer.md | security-auditing subagen
 .claude/skills/test-doc/SKILL.md | ~/.claude/skills/test-doc/SKILL.md | test-doc skill (test and rollout docs with inputs up front)
 .claude/skills/test-doc/references/preferences.md | ~/.claude/skills/test-doc/references/preferences.md | test-doc learned preferences
 .claude/skills/homework-artifact/SKILL.md | ~/.claude/skills/homework-artifact/SKILL.md | homework study sheet skill
+.claude/skills/reading-list/SKILL.md | ~/.claude/skills/reading-list/SKILL.md | reading-list skill (which PR files to clear, skim and read)
 
 # --- Hammerspoon: main config + one module per feature ---
 hammerspoon/init.lua    | ~/.hammerspoon/init.lua    | Hammerspoon main config
