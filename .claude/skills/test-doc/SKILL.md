@@ -14,6 +14,33 @@ on purpose.
 The doc is a Claude Doc (the docs connector), not a local file, unless he names
 another place.
 
+## 0. Requirements: check every one before handing the doc over
+
+Export the doc and check each line below against it. Any miss means the doc is
+not ready. Do not hand it over and do not ask him to review it until all pass.
+
+1. Inputs is a table with an Input column, a "Where to get it" column, and one
+   column per environment.
+2. "Where to get it" holds a link for every environment to the exact page the
+   value comes from, and says exactly what to copy or screenshot.
+3. Environment cells hold only values. A missing value is an empty cell, so he
+   can spot it at a glance. A dash means that environment does not need it.
+   Never put instructions in an environment cell.
+4. Every Inputs value for an environment I can reach (local, DEV) is filled by
+   me, including creating the local test subject when the plan needs one.
+5. Every query, command and link in the steps carries the literal id, uuid or
+   run id. No `<deal id>`, `<uuid>`, `____` or "(Inputs: …)" pointers.
+6. Every Expect line holds the literal value it expects.
+7. Every page a step opens is a full clickable link with its host. A page with
+   no menu entry says so.
+8. Queries filter by id, never by title or name. A subject the test creates
+   mid-run gets a slot for its id in the step that creates it.
+9. Checkboxes are unticked. He ticks them, even for steps I ran; I say in chat
+   which steps I ran.
+10. Every value or action I take on his machine or in a shared environment
+    (uploads, migrations, branch switches) is stated in chat before or as I do
+    it, never discovered later.
+
 ## 1. The plan comes first
 
 The doc opens with a short checklist of the whole plan: what happens, in what

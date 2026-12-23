@@ -96,3 +96,43 @@ internal hosts, or names.
   queue depth during a backfill), link the dashboard in that step with what to
   look for. If no dashboard shows what the rollout needs to watch, say so when
   writing the plan and propose a new one, built before the rollout starts.
+- **2026-12-11 — Two states get a checkbox.** A plan-matrix cell that is only
+  done or not done (each DEV and PROD column) is a checkbox, not a status
+  dropdown. Use a dropdown only when a cell needs more than two states.
+- **2026-12-11 — The summary under the plan says what changes, not when.** Keep
+  it to a few bullets stating the end state (which tables are deleted, what
+  can't be undone). No step or PR numbers there; the plan table and the steps
+  carry the when.
+- **2026-12-11 — Write each section for its reader.** Before writing a section,
+  name who reads it and why. The top of the doc is the overview: what is
+  happening and the goal (the end state, such as which tables are deleted).
+  Preconditions, timings, undo paths and dashboards belong in the steps where
+  they apply, never in the overview.
+- **2026-12-11 — Inputs is a form, not prose.** One line saying what to do
+  ("Fill every empty cell before PR 1 ships"), then a table: Input, Where to get
+  it, then one column per environment (Local, DEV, PROD). An empty cell is an
+  unfilled value; a dash means that environment does not need it. Queries the
+  table points at sit under it, each introduced by a full sentence.
+- **2026-12-11 — Every line is a full sentence that stands alone.** No
+  "The runs the backfill will write, the PROD equivalent of DEV's 848:"
+  fragments, no labels that only make sense after rereading the prose above.
+- **2026-12-11 — Get each section right the first time.** Josh should not have
+  to correct section by section. Before handing over, reread every section for
+  its reader and purpose, sentence form, and plan-vs-step placement.
+- **2026-12-11 — A test-deal switch covers every environment.** When Josh names
+  the deal to test with, replace the old deal everywhere: Inputs for every
+  environment, every step's ids, uuids, run ids, links and expected counts.
+  A deal named after another ticket is never this ticket's test deal.
+- **2026-12-11 — Fill every Input I can reach, and put literal ids in every
+  query.** Josh gives the ids once. Every Inputs cell for every environment I
+  can reach (local and DEV) is mine to fill before handing the doc over,
+  including creating the local test subject when the plan needs one. Every
+  query and link in the steps carries the literal id, uuid or run id, never a
+  `<deal id>` placeholder for him to substitute. Only a subject the test itself
+  creates mid-run may have a slot, and I say so when handing over.
+- **2026-12-11 — Every value says where it came from, with a link, without
+  filling the cell.** Dropping the "Where to get it" column and putting
+  instructions in empty environment cells broke the at-a-glance view of what is
+  missing. Links and instructions live in "Where to get it"; environment cells
+  hold only values. These rules are now the gate in SKILL.md section 0, because
+  they had to be repeated several times in one session.
