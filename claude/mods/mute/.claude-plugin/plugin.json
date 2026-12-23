@@ -1,0 +1,1 @@
+{ "name": "mute", "version": "0.1.0", "description": "/mute while you are away: work continues and updates queue. /unmute for one summary", "types": "./types/index.d.ts" }
